@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Process — Workshop con Lucía Troyano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E8C0;
+    --gold-dark: #8B6914;
+    --cream: #FDFBF5;
+    --warm-white: #FAF7EE;
+    --soft-gray: #F2EDE0;
+    --mid-gray: #8A8070;
+    --dark: #1A1610;
+    --text: #2C2416;
+    --text-light: #6B5F4A;
+    --border: rgba(201,168,76,0.2);
+    --shadow-gold: 0 4px 30px rgba(201,168,76,0.15);
+    --shadow-soft: 0 2px 20px rgba(44,36,22,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ─── STICKY TOP BAR ─── */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: var(--dark);
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .top-bar .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse-dot 1.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(201,168,76,0.7); }
+    50% { opacity: 0.8; transform: scale(1.15); box-shadow: 0 0 0 6px rgba(201,168,76,0); }
+  }
+
+  .top-bar .bar-label { color: var(--gold); font-weight: 700; }
+  .top-bar .bar-date { color: rgba(255,255,255,0.7); }
+  .top-bar .bar-urgency { color: var(--gold-light); }
+  .top-bar .bar-divider { color: rgba(255,255,255,0.2); }
+
+  /* ─── HERO SECTION ─── */
+  .hero {
+    background: var(--warm-white);
+    padding: 80px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--gold);
+    color: var(--gold-dark);
+    padding: 8px 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    background: rgba(201,168,76,0.06);
+  }
+
+  .eyebrow::before, .eyebrow::after {
+    content: '✦';
+    font-size: 8px;
+    color: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 7vw, 82px);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--dark);
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero h1 .underline-accent {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .underline-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: underline-reveal 1s 0.6s ease forwards;
+  }
+
+  @keyframes underline-reveal {
+    to { transform: scaleX(1); }
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--text-light);
+    max-width: 580px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 600; }
+
+  /* VSL EMBED */
+  .vsl-wrap {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto 44px;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 8px 60px rgba(201,168,76,0.2), 0 2px 20px rgba(44,36,22,0.12);
+    border: 1px solid var(--border);
+  }
+
+  .vsl-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--gold);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .vsl-wrap iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: none;
+  }
+
+  /* EVENT DATE */
+  .event-date-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 28px;
+  }
+
+  .event-date-line span { color: var(--gold-dark); }
+  .event-date-line .dot { color: var(--gold); }
+
+  /* COUNTDOWN */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .countdown-unit {
+    text-align: center;
+    min-width: 72px;
+    border-top: 3px solid var(--gold);
+    padding-top: 12px;
+  }
+
+  .countdown-unit .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1;
+    display: block;
+  }
+
+  .countdown-unit .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* CTA BUTTON */
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+    color: #fff;
+    padding: 18px 48px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    border-radius: 2px;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.4), 0 2px 8px rgba(139,105,20,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .cta-btn:hover::before { left: 100%; }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 40px rgba(201,168,76,0.5), 0 4px 12px rgba(139,105,20,0.3);
+  }
+
+  .scarcity {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--mid-gray);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .scarcity strong { color: var(--gold-dark); }
+
+  /* SOCIAL PROOF BAR */
+  .social-proof {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+
+  .avatars {
+    display: flex;
+    align-items: center;
+  }
+
+  .avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--cream);
+    margin-left: -8px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .avatar:first-child { margin-left: 0; }
+  .av1 { background: #C9845C; }
+  .av2 { background: #7C9A6E; }
+  .av3 { background: #8A7AAF; }
+  .av4 { background: #C9A84C; }
+  .av5 { background: #5C8AA8; }
+
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; }
+
+  .proof-text { font-size: 12px; color: var(--text-light); font-weight: 500; }
+  .proof-text strong { color: var(--text); }
+
+  /* ─── SECTIONS SHARED ─── */
+  section { padding: 80px 20px; }
+
+  .section-inner { max-width: 900px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 54px);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .section-headline em { color: var(--gold); font-style: italic; font-weight: 300; }
+
+  .section-sub {
+    font-size: 15px;
+    color: var(--text-light);
+    max-width: 540px;
+    margin-bottom: 48px;
+  }
+
+  /* ─── AGENDA ─── */
+  .agenda { background: var(--soft-gray); }
+
+  .agenda-grid {
+    display: grid;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .agenda-item {
+    background: var(--warm-white);
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    align-items: start;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .agenda-item.visible { opacity: 1; transform: translateY(0); }
+
+  .agenda-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.6;
+  }
+
+  .agenda-content h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 13px;
+  }
+
+  .agenda-content p { font-size: 14px; color: var(--text-light); line-height: 1.65; }
+
+  /* ─── HOST SECTION ─── */
+  .host-section { background: var(--warm-white); }
+
+  .host-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .host-photo-wrap {
+    position: relative;
+  }
+
+  .host-photo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--gold);
+    transform: translate(8px, 8px);
+    z-index: 0;
+  }
+
+  .host-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(15%);
+  }
+
+  .host-initials {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+  }
+
+  .host-info { padding-top: 8px; }
+
+  .host-info .section-tag { margin-bottom: 8px; }
+
+  .host-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 54px);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+
+  .host-tagline {
+    font-size: 14px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    margin-bottom: 24px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .host-bio {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .stat-box {
+    background: var(--cream);
+    padding: 24px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .stat-box.visible { opacity: 1; transform: translateY(0); }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-light);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--soft-gray); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .testimonial-card {
+    background: var(--warm-white);
+    padding: 32px;
+    border: 1px solid var(--border);
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 100px;
+    color: var(--gold);
+    opacity: 0.1;
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .testimonial-card.visible { opacity: 1; transform: translateY(0); }
+
+  .testimonial-stars { color: var(--gold); font-size: 12px; letter-spacing: 2px; margin-bottom: 12px; }
+
+  .testimonial-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.75;
+    margin-bottom: 20px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+
+  .author-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .author-name { font-size: 13px; font-weight: 700; color: var(--dark); }
+  .author-role { font-size: 11px; color: var(--mid-gray); }
+
+  .result-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  /* ─── REGISTER FORM ─── */
+  .register-section {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .register-section::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .register-section .section-headline { color: #fff; }
+  .register-section .section-sub { color: rgba(255,255,255,0.5); }
+  .register-section .section-tag { color: var(--gold-light); }
+
+  .register-form {
+    max-width: 520px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .register-form.visible { opacity: 1; transform: translateY(0); }
+
+  .form-group { margin-bottom: 16px; }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .form-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    color: #fff;
+    padding: 14px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+    border-radius: 2px;
+  }
+
+  .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+
+  .form-group input:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+
+  .form-submit { width: 100%; margin-top: 8px; padding: 18px; font-size: 13px; cursor: pointer; }
+
+  .privacy {
+    margin-top: 14px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: var(--warm-white);
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .final-cta .cta-closing {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.15;
+    max-width: 680px;
+    margin: 0 auto 32px;
+  }
+
+  .final-cta .cta-closing em { color: var(--gold); font-style: italic; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    padding: 36px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .top-bar { font-size: 10px; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .top-bar .bar-divider { display: none; }
+    .hero { padding: 50px 20px 40px; }
+    .host-layout { grid-template-columns: 1fr; gap: 36px; }
+    .host-photo-wrap { max-width: 260px; margin: 0 auto; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .countdown { gap: 10px; }
+    .countdown-unit { min-width: 60px; }
+    .countdown-unit .num { font-size: 36px; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 38px; }
+    .countdown { gap: 6px; }
+    .countdown-unit { min-width: 52px; padding: 0 4px; padding-top: 10px; }
+    .countdown-unit .num { font-size: 30px; }
+    .stats-row { grid-template-columns: 1fr; }
+    .social-proof { flex-wrap: wrap; gap: 10px; }
+    .agenda-item { grid-template-columns: 40px 1fr; padding: 20px; }
+    .agenda-num { font-size: 36px; }
+    section { padding: 56px 16px; }
+  }
+
+  /* DECORATIVE LINE */
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 40px 0;
+  }
+
+  .text-center { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ─── STICKY TOP BAR ─── -->
+<div class="top-bar">
+  <span class="live-dot"></span>
+  <span class="bar-label">Workshop en Directo</span>
+  <span class="bar-divider">|</span>
+  <span class="bar-date" id="eventDateBar">Cargando fecha...</span>
+  <span class="bar-divider">|</span>
+  <span class="bar-urgency">⚡ Plazas limitadas — Reserva la tuya ahora</span>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-inner">
+
+    <div class="eyebrow">Workshop Exclusivo para Mujeres Emprendedoras</div>
+
+    <h1>
+      Convierte tu marca personal<br>
+      en un negocio que genera<br>
+      <em>+10K</em> al mes <span class="underline-accent">con claridad</span>
+    </h1>
+
+    <p class="hero-sub">
+      Para <strong>mujeres emprendedoras</strong> que ya saben que su marca personal vale — pero todavía no saben cómo monetizarla de forma consistente, sin agotarse ni improvisar.
+    </p>
+
+    <!-- VSL EMBED -->
+    <div class="vsl-wrap">
+      <iframe
+        src="https://www.loom.com/embed/a314920370a940f8993e11993cb77737?autoplay=0&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true"
+        allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+      </iframe>
+    </div>
+
+    <!-- EVENT DATE -->
+    <div class="event-date-line">
+      <span id="heroEventDate">Cargando...</span>
+      <span class="dot">✦</span>
+      <span>8:00 PM (hora España)</span>
+      <span class="dot">✦</span>
+      <span>100% Online y Gratuito</span>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown">
+      <div class="countdown-unit">
+        <span class="num" id="cd-days">07</span>
+        <span class="label">Días</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="num" id="cd-hours">00</span>
+        <span class="label">Horas</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="num" id="cd-minutes">00</span>
+        <span class="label">Min</span>
+      </div>
+      <div class="countdown-unit">
+        <span class="num" id="cd-seconds">00</span>
+        <span class="label">Seg</span>
+      </div>
+    </div>
+
+    <a href="#register" class="cta-btn">Reservar mi plaza gratuita →</a>
+
+    <p class="scarcity">⚑ Solo quedan <strong>23 plazas disponibles</strong> — Se llena rápido</p>
+
+    <!-- SOCIAL PROOF BAR -->
+    <div class="social-proof">
+      <div class="avatars">
+        <div class="avatar av1">S</div>
+        <div class="avatar av2">M</div>
+        <div class="avatar av3">A</div>
+        <div class="avatar av4">L</div>
+        <div class="avatar av5">R</div>
+      </div>
+      <div class="stars">★★★★★</div>
+      <div class="proof-text"><strong>+500 mujeres</strong> ya han transformado su marca con Lucía</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── AGENDA ─── -->
+<section class="agenda">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:48px;">
+      <span class="section-tag">✦ Lo que vas a aprender</span>
+      <h2 class="section-headline">5 pilares para monetizar<br>tu <em>marca personal</em></h2>
+      <p class="section-sub" style="margin:0 auto;">Sin fórmulas vacías. Sin humo. Solo estrategia real aplicada por más de 500 mujeres.</p>
+    </div>
+
+    <div class="agenda-grid">
+
+      <div class="agenda-item">
+        <div class="agenda-num">01</div>
+        <div class="agenda-content">
+          <h3>Posicionamiento que vende sin vender</h3>
+          <p>Descubrirás cómo definir tu propuesta de valor de manera que atraiga a tu cliente ideal de forma orgánica. Aprenderás a dejar de competir por precio y empezar a liderar con criterio.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">02</div>
+        <div class="agenda-content">
+          <h3>El sistema de contenido que genera ingresos</h3>
+          <p>Te enseñaré la estrategia exacta de contenido que convierte seguidoras en clientas, sin publicar todos los días ni depender de los algoritmos. Contenido con intención, no contenido por obligación.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">03</div>
+        <div class="agenda-content">
+          <h3>Cómo diseñar una oferta irresistible</h3>
+          <p>Analizaremos juntas cómo empaquetar tu conocimiento en una oferta que la gente quiera comprar y que tú puedas vender con confianza. Sin desvalorizarte ni regalar tu tiempo.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">04</div>
+        <div class="agenda-content">
+          <h3>La mentalidad detrás de los 10K al mes</h3>
+          <p>Exploraremos los bloqueos más comunes que frenan a las emprendedoras antes de escalar — y cómo superarlos con claridad y sin caer en el ciclo de improvisar. Porque el negocio que construyes empieza en tu cabeza.</p>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-num">05</div>
+        <div class="agenda-content">
+          <h3>El mapa hacia tu primer (o próximo) 10K mes</h3>
+          <p>Cerraremos con un plan accionable personalizado para que salgas del workshop sabiendo exactamente qué hacer en los próximos 30 días. Sin abrumarte, con pasos claros y medibles.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOST SECTION ─── -->
+<section class="host-section">
+  <div class="section-inner">
+    <div class="host-layout">
+
+      <div class="host-photo-wrap">
+        <img
+          class="host-photo"
+          src="https://instagram.fpnq16-1.fna.fbcdn.net/v/t51.82787-15/633735214_18053748920703423_2518984491197169137_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDgwLmMyIn0&_nc_ht=instagram.fpnq16-1.fna.fbcdn.net&_nc_cat=103&_nc_oc=Q6cZ2QGujKdColgfaJrfDp_RIPr839sn7mgwWK9aCCpTEBT9N0fs7ErEUEKkE5-L9W9bqFY&_nc_ohc=m--xBlK2IuEQ7kNvwFYQpCO&_nc_gid=SMJSfKsFlrq84KaCtXnTgA&edm=AP4sbd4BAAAA&ccb=7-5&oh=00_AfxJesQ1U66MWP_u8Rg2kIGZ5oziHQhMxNPWPAaIPzI3BQ&oe=69AF14AE&_nc_sid=7a9f4b"
+          alt="Lucía Troyano"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        >
+        <div class="host-initials" style="display:none;">LT</div>
+      </div>
+
+      <div class="host-info">
+        <span class="section-tag">✦ Tu mentora</span>
+        <h2 class="host-name">Lucía Troyano</h2>
+        <p class="host-tagline">Ayudo a mujeres emprendedoras a monetizar su marca personal. 🤍 Fundadora de The Process</p>
+
+        <p class="host-bio">
+          Durante años vi cómo mujeres brillantes con un talento enorme seguían cobrando de menos, publicando sin estrategia y sintiéndose perdidas en un mundo digital que no para de cambiar. Yo también estuve ahí.
+          <br><br>
+          Hasta que entendí algo que lo cambia todo: <strong>tu marca personal no es tu Instagram, es tu activo más valioso</strong>. Y cuando aprendes a gestionarla con criterio, los ingresos, la claridad y la paz mental llegan juntos.
+          <br><br>
+          Hoy, a través de The Process, he acompañado a más de 500 mujeres a posicionarse, crear ofertas que venden y construir negocios alineados con quiénes son — no con quién creen que deberían ser.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <span class="stat-num">+500</span>
+            <span class="stat-label">Mujeres Transformadas</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">10K+</span>
+            <span class="stat-label">Ingresos Mensuales Logrados</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num">5★</span>
+            <span class="stat-label">Valoración de la Comunidad</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials">
+  <div class="section-inner">
+    <div class="text-center" style="margin-bottom:48px;">
+      <span class="section-tag">✦ Resultados reales</span>
+      <h2 class="section-headline">Lo que dicen las mujeres<br>de <em>The Process</em></h2>
+    </div>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"En 6 semanas de estar en The Process conseguí cerrar mis primeras dos clientas de alto valor. Pasé de cobrar 200€ por proyecto a cerrar un contrato de 2.400€. Lo que Lucía enseña no es teoría, es estrategia real."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#C9845C;">S</div>
+          <div>
+            <div class="author-name">Sara M.</div>
+            <div class="author-role">Consultora de Branding</div>
+            <div class="result-badge">+2.400€ en su primer contrato</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Llevaba 2 años publicando en Instagram sin saber por qué. Con el método de Lucía entendí cómo posicionarme, rediseñé mi oferta y en el primer mes facturé más que en el trimestre anterior completo."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#7C9A6E;">A</div>
+          <div>
+            <div class="author-name">Ana C.</div>
+            <div class="author-role">Coach de Vida & Negocios</div>
+            <div class="result-badge">Facturó más en 1 mes que en 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Lo que más me sorprendió fue la claridad. Después de años improvisando, por fin tengo un sistema: sé qué contenido crear, cómo vender y cómo hablar de mi oferta sin sentirme rara. Cerré 8K en un lanzamiento de 5 días."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#8A7AAF;">M</div>
+          <div>
+            <div class="author-name">María R.</div>
+            <div class="author-role">Diseñadora & Creadora de Contenido</div>
+            <div class="result-badge">8K en 5 días de lanzamiento</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Entré con dudas y salí con un plan. La comunidad de The Process es diferente — no hay ego, no hay comparación, hay mujeres que se apoyan de verdad. Hoy tengo paz mental y un negocio que crece. Es lo mejor en lo que he invertido."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#C9A84C;">L</div>
+          <div>
+            <div class="author-name">Laura T.</div>
+            <div class="author-role">Emprendedora Digital</div>
+            <div class="result-badge">De 0 a 6K/mes en 3 meses</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── REGISTRATION FORM ─── -->
+<section class="register-section" id="register">
+  <div class="section-inner text-center">
+    <span class="section-tag">✦ Reserva tu plaza</span>
+    <h2 class="section-headline">Únete al workshop <em>gratuito</em></h2>
+    <p class="section-sub" style="margin:0 auto 40px;">Completa el formulario y recibirás el enlace de acceso directamente en tu correo. Es gratis, es en directo y puede cambiarlo todo.</p>
+
+    <div class="register-form">
+      <div class="form-group">
+        <label for="fname">Tu nombre</label>
+        <input type="text" id="fname" placeholder="¿Cómo te llamas?" autocomplete="given-name">
+      </div>
+      <div class="form-group">
+        <label for="email">Tu correo electrónico</label>
+        <input type="email" id="email" placeholder="tu@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="phone">WhatsApp (opcional — para recordatorio)</label>
+        <input type="tel" id="phone" placeholder="+34 600 000 000" autocomplete="tel">
+      </div>
+      <button class="cta-btn form-submit" onclick="handleRegister()">Quiero mi plaza gratuita →</button>
+      <p class="privacy">🔒 Tu información está segura. Sin spam, sin venta de datos. Solo te enviaremos lo relacionado con el workshop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINAL CTA ─── -->
+<section class="final-cta">
+  <div class="section-inner text-center">
+    <div class="gold-line"></div>
+    <h2 class="cta-closing">
+      Tu marca personal ya tiene valor.<br>
+      Es hora de que también <em>genere ingresos reales.</em>
+    </h2>
+    <a href="#register" class="cta-btn">Reservar mi plaza gratuita →</a>
+    <p class="scarcity" style="margin-top:16px;">⚑ Solo quedan <strong>23 plazas</strong> — Este workshop no se repite</p>
+    <div class="gold-line"></div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">The Process</div>
+  <p class="footer-tagline">Donde las mujeres dejan de improvisar y empiezan a decidir con criterio.</p>
+  <p class="footer-copy">© 2025 Lucía Troyano · Todos los derechos reservados · The Process Community</p>
+</footer>
+
+<script>
+  // ─── EVENT DATE: 7 days from today at 8PM ET ───
+  (function() {
+    const now = new Date();
+    const target = new Date(now);
+    target.setDate(target.getDate() + 7);
+    target.setHours(20, 0, 0, 0);
+
+    // Display in Spanish
+    const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const dayName = days[target.getDay()];
+    const dateStr = `${dayName}, ${target.getDate()} de ${months[target.getMonth()]}`;
+
+    const barEl = document.getElementById('eventDateBar');
+    const heroEl = document.getElementById('heroEventDate');
+    if (barEl) barEl.textContent = dateStr + ' · 8:00 PM';
+    if (heroEl) heroEl.textContent = dateStr;
+
+    // ─── COUNTDOWN ───
+    function updateCountdown() {
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        ['cd-days','cd-hours','cd-minutes','cd-seconds'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '00';
+        });
+        return;
+      }
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+      const m = Math.floor((diff % (1000*60*60)) / (1000*60));
+      const s = Math.floor((diff % (1000*60)) / 1000);
+      const pad = n => String(n).padStart(2,'0');
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-minutes');
+      const sEl = document.getElementById('cd-seconds');
+      if (dEl) dEl.textContent = pad(d);
+      if (hEl) hEl.textContent = pad(h);
+      if (mEl) mEl.textContent = pad(m);
+      if (sEl) sEl.textContent = pad(s);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  })();
+
+  // ─── SCROLL ANIMATIONS ───
+  const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = el.dataset.delay || 0;
+        setTimeout(() => el.classList.add('visible'), delay);
+        observer.unobserve(el);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.agenda-item').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.testimonial-card').forEach((el, i) => {
+    el.dataset.delay = i * 120;
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.stat-box').forEach((el, i) => {
+    el.dataset.delay = i * 100;
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.register-form').forEach(el => observer.observe(el));
+
+  // ─── FORM HANDLER ───
+  function handleRegister() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!name || !email) {
+      alert('Por favor, completa tu nombre y correo electrónico.');
+      return;
+    }
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ ¡Plaza reservada! Revisa tu correo';
+    btn.style.background = 'linear-gradient(135deg, #4a8c5c, #6aae80)';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
